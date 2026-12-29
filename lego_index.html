@@ -55,6 +55,7 @@ footer { color:var(--muted); text-align:center; font-size:12px; padding:16px; }
         <option value="lars">라스 (No.1)</option>
         <option value="airs">에어스 (Airs)</option>
         <option value="winjet">윈제트 (Winjet)</option>
+        <option value="gunjet">건제트 (Gunjet)</option>
       </select>
     </div>
     <div><label for="level">레벨 선택</label>
@@ -196,8 +197,8 @@ const chars = {
     name:"윈제트 (Winjet)",hp:2200,housing:1,
     description:"니트로 차지와 스톰 블로우로 적을 압박하는 윈제트는 동료를 보호하고 궁극기를 거듭 강화하며, 한계를 넘어 숨겨진 잠재력을 깨워 간다.",
     skills:[
-      {type:"평타 1",name:"니트로 차지 (Flame Charge)",desc:"모든 적에게 광역 피해를 준다.",values:[["피해량",900]],notes:"하이퍼차지로 5단계가 되면 니트로 차지가 광역 공격으로 변한다는 설정을 그대로 표시한다. 기본 스킬 설명도 광역으로 제공된 상태."},
-      {type:"평타 2",name:"스톰 어택 (Storm Attack)",desc:"광역 공격을 하며, 가장 많은 피해를 입은 아군을 윈제트 최대 HP의 40%만큼 회복한다.",values:[["피해량",600],["회복량","윈제트 최대 HP의 40%"]]},
+      {type:"평타 1",name:"니트로 차지 (Flame Charge)",desc:"지정된 타깃에게 피해를 준다.",values:[["피해량",900]],notes:"하이퍼차지로 5단계가 되면 니트로 차지가 광역 공격으로 변한다."},
+      {type:"평타 2",name:"스톰 블로우 (Storm Blow)",desc:"광역 공격을 하며, 가장 많은 피해를 입은 아군을 윈제트 최대 HP의 40%만큼 회복한다.",values:[["피해량",600],["회복량","윈제트 최대 HP의 40%"]]},
       {type:"지원기",name:"윈드 서포트 (Wind Support)",desc:"지정 대상에게 50% 보호막, 나머지 아군에게 40% 보호막을 부여한다. 해당 턴에만 지속된다.",values:[["지정 대상 보호막","50%"],["다른 아군 보호막","40%"],["지속 시간","해당 턴"]]},
       {type:"궁극기",name:"발전 (Evolve!)",desc:"사용할 때마다 진화 단계를 올리며 피해를 준다.",values:[["궁극기 피해량",2500]],notes:"2단계: 최대 HP +20%. 3단계: 회복 비율 40%→60%. 4단계: 모든 피해 +20%. 하이퍼차지 시 5단계 해금."}
     ],
@@ -210,6 +211,25 @@ const chars = {
       {name:"재도약 (Second Takeoff)",desc:"전투불능 상태에서 부활하면, 이전 단계와 관계없이 2단계로 부활한다."}
     ],
     hyper:{name:"초진화비행 (Hyper Flight)",desc:"공통 하이퍼차지 효과: 3턴 동안 가하는 피해 +20%, 받는 회복량 +20%, 받는 피해 -10%.",extra:"고유 효과: 5단계가 해금되며, 니트로 차지가 광역 공격으로 변한다."}
+  },
+  gunjet: {
+    name:"건제트 (Gunjet)",hp:2600,housing:1,
+    description:"니트로 차지와 스톰 블로우로 적을 압박하는 윈제트는 동료를 보호하고 궁극기를 거듭 강화하며, 한계를 넘어 숨겨진 잠재력을 깨워 간다.",
+    skills:[
+      {type:"평타 1",name:"애크로젯 (Acrojet)",desc:"모든 적에게 광역 피해를 준다. 지정된 타깃은 3턴 동안 10%의 피해를 더 입는다.",values:[["피해량",700]]},
+      {type:"평타 2",name:"트리플 미사일 (Triple Missile)",desc:"단일 상대를 향해 미사일을 3발 날린다.",values:[["1회 피해량",400],["타격 횟수",3]]},
+      {type:"지원기",name:"스위트 스타 (Sweet Star)",desc:"사용 다음 턴에 발동, 발동 전까지 건제트는 다른 스킬 사용 불가, 지정된 아군을 부활, 나머지는 회복한다.",values:[["부활", 2400],["치유",600]]},
+      {type:"궁극기",name:"슈퍼노바 (Supernova)",desc:"사용 다음 턴에 발동, 발동 전까지 건제트는 다른 스킬 사용 불가, 광역 피해를 주며, 디버프가 있는 적한테는 추가 피해를 입힌다.",values:[["궁극기 피해량",5000],["추가 피해량", 1000]]}
+    ],
+    gadgets:[
+      {name:"긴급 재출격 (Emergency Sortie)",cd:6,desc:"가젯 사용후 지원기 및 궁극기 사용시 즉시 발동한다."},
+      {name:"표적 고정 (Target Lock)",cd:5,desc:"평타1의 받는 데미지 증가 피해량 수치가 30%로 증가한다."}
+    ],
+    gods:[
+      {name:"천사의 별 (Angelic Star)",desc:"지원기의 지정 타깃 외 대상 치유량이 100% 증가한다."},
+      {name:"전탄 발사 (Full Salvo)",desc:"평타 2번의 미사일 개수가 4개로 증가하며, 4번째 미사일은 데미지가 50% 증가한다."}
+    ],
+    hyper:{name:"비행신의 일격 (God of flight, strike)",desc:"공통 하이퍼차지 효과: 3턴 동안 가하는 피해 +20%, 받는 회복량 +20%, 받는 피해 -10%.",extra:"고유 효과: 중첩되는 개수만큼 추가 피해량이 최대 3배까지 증가한다."}
   }
 };
 const gears = [
@@ -365,9 +385,11 @@ function render() {
   document.getElementById("tags").innerHTML = `<span class="pill">Housing Space ${c.housing}</span><span class="pill">기본 HP ${scale(c.hp,mult).toLocaleString("ko-KR")}</span>${numericLevel>=8?'<span class="pill">기어 슬롯 1 해금</span>':""}${numericLevel>=10?'<span class="pill">기어 슬롯 2 해금</span>':""}`;
 
   const stats = [["최대 HP",scale(c.hp,mult)],["하우징 스페이스",c.housing],["레벨 배율",`${mult}%`]];
-  if (key==="lars") stats.push(["Area Slash",`${scale(600,mult).toLocaleString("ko-KR")} / 적`],["Burning Rocket",`${scale(400,mult).toLocaleString("ko-KR")} × 2`],["Eternal Shield 회복",`${scale(c.hp*0.2,mult).toLocaleString("ko-KR")} HP`],["Parthenon Break",hyperOn?"조건별 피해 누적":"중첩 시 최고 피해만"]);
-  if (key==="airs") stats.push(["Poison Gas",`${scale(800,mult).toLocaleString("ko-KR")} 광역`],["독 지속 피해",`${scale(200,mult).toLocaleString("ko-KR")} × 3턴`],["분신 HP",scale(100,mult)],["Psychic Power 기준",`${scale(30000,mult).toLocaleString("ko-KR")}${hyperOn?" × 2":""}`]);
-  if (key==="winjet") stats.push(["Nitro Charge",`${scale(900,mult).toLocaleString("ko-KR")} 광역`],["Storm Attack",`${scale(600,mult).toLocaleString("ko-KR")} 광역`],["Storm Attack 회복",`${scale(c.hp*0.4,mult).toLocaleString("ko-KR")} HP`],["Evolve! 피해",scale(2500,mult)]);
+  if (key==="lars") stats.push(["Area Slash",`${scale(600,mult).toLocaleString("ko-KR")} 광역`],["Burning Rocket",`${scale(400,mult).toLocaleString("ko-KR")} × 2 광역`],["Eternal Shield 회복",`${scale(c.hp*0.2,mult).toLocaleString("ko-KR")} HP`],["Parthenon Break",hyperOn?"조건별 피해 누적":"중첩 시 최고 피해만"]);
+  if (key==="airs") stats.push(["Poison Gas",`${scale(800,mult).toLocaleString("ko-KR")} 광역`],["독 지속 피해",`${scale(200,mult).toLocaleString("ko-KR")} × 3턴`],["Acid Waterjet",`${scale(1000,mult).toLocaleString("ko-KR")}`],["분신 HP",scale(100,mult)],["Psychic Power 기준",`${scale(30000,mult).toLocaleString("ko-KR")}${hyperOn?" × 2":""}`]);
+  if (key==="winjet") stats.push(["Nitro Charge",`${scale(900,mult).toLocaleString("ko-KR")}`],["화염 지속 피해",`${scale(200,mult).toLocaleString("ko-KR")} × 2턴`],["Storm Blow",`${scale(600,mult).toLocaleString("ko-KR")} 광역`],["Storm Blow 회복",`${scale(c.hp*0.4,mult).toLocaleString("ko-KR")} HP`],["Evolve! 피해",scale(2500,mult)]);
+  if (key==="gunjet") stats.push(["Acrojet",`${scale(700,mult).toLocaleString("ko-KR")} 광역`],["Triple Missile",`${scale(400,mult).toLocaleString("ko-KR")} × 3`],["Sweet Star 부활량",`${scale(2400,mult).toLocaleString("ko-KR")} 지정 타깃`],["Sweet star 치유량",`${scale(600,mult).toLocaleString("ko-KR")} 나머지`],["Supernova",`${scale(5000,mult).toLocaleString("ko-KR")} 광역`],["Supernova",`${scale(1000,mult).toLocaleString("ko-KR")}`]
+);
   if (hyperOn) stats.push(["하이퍼차지 피해 보너스","+20%"],["하이퍼차지 받는 피해","-10%"],["하이퍼차지 지속","3턴"]);
   document.getElementById("stats").innerHTML = stats.map(([a,b])=>`<div class="stat"><small>${a}</small><strong>${b}</strong></div>`).join("");
 
